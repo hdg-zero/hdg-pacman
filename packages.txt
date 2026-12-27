@@ -1,0 +1,8 @@
+# Applications publiées dans le dépôt : une par ligne, nom du paquet et du projet GitHub hdg-zero/<nom>.
+# Sa dernière version doit contenir un paquet .pkg.tar.zst, attesté par .github/workflows/release.yml.
+agent-ws
+hdg-audio
+hdg-bluetooth
+hdg-disk
+hdg-files
+hdg-nm

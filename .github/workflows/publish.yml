@@ -1,0 +1,86 @@
+name: Publication
+
+# Chaque jour, ou à la demande après une nouvelle version :
+#   gh workflow run publish.yml --repo hdg-zero/hdg-pacman
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Une publication commencée va à son terme.
+concurrency:
+  group: publication-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  depot:
+    name: Construire et vérifier
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 10
+    steps:
+      - name: Installer les outils
+        run: pacman -Syu --noconfirm --needed git github-cli shellcheck
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Vérifier les scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Télécharger les paquets et vérifier leur origine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/download.sh telechargements
+
+      # Une demande de fusion ne reçoit pas le secret : elle essaie le dépôt avec une clé jetable.
+      - name: Créer une clé jetable
+        if: github.event_name == 'pull_request'
+        run: |
+          rm -f hdg.asc
+          scripts/new-key.sh
+          gpg --batch --import ~/hdg-pacman-secret.asc
+
+      - name: Importer la clé de signature
+        if: github.event_name != 'pull_request'
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: gpg --batch --import <<<"$GPG_PRIVATE_KEY"
+
+      - name: Construire le dépôt
+        run: scripts/build.sh telechargements site
+
+      - name: L'essayer comme un poste
+        run: scripts/check.sh site
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  publier:
+    name: Publier
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: depot
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
