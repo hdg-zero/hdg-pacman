@@ -19,10 +19,10 @@ Dépôt pacman signé des applications hdg, pour Arch Linux x86_64. Une fois ajo
 curl -fsSLo /tmp/hdg.asc https://hdg-zero.github.io/hdg-pacman/hdg.asc
 gpg --show-keys --with-fingerprint /tmp/hdg.asc   # comparer à l'empreinte ci-dessous
 sudo pacman-key --add /tmp/hdg.asc
-sudo pacman-key --lsign-key EMPREINTE
+sudo pacman-key --lsign-key 1046E7E90E8E616914F6F906E526E56568F21A1E
 ```
 
-Empreinte de la clé : `EMPREINTE`
+Empreinte de la clé : `1046E7E90E8E616914F6F906E526E56568F21A1E`
 
 **2. Ajouter le dépôt** à la fin de `/etc/pacman.conf`, après `[extra]` :
 
