@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hdg-pacman, le dépôt des applications hdg</title>
+<meta name="description" content="Dépôt pacman signé des applications hdg pour Arch Linux : clé, configuration et versions en ligne.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<!-- Modèle rempli par scripts/page.sh à chaque publication : les mots entre arobases sont remplacés. -->
+<style>
+/* « Verre noir » : mêmes valeurs que le site de hdg-hyprland */
+:root {
+  --card: #080a0c; --raised: #0c1013; --edge: #1b2126; --edge-strong: #2b333a;
+  --text: #eef1f4; --text-2: #9aa6b0; --accent: #9fb6c6;
+  --gutter: max(20px, calc((100vw - 960px) / 2));
+  --mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: #000; }
+body { margin: 0; background: #000; color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .2em; }
+code, pre { font-family: var(--mono); font-size: .875em; font-variant-ligatures: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header, main, footer { padding-inline: var(--gutter); }
+header { padding-top: 56px; }
+header img { display: block; margin-bottom: 20px; }
+h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; margin: 56px 0 12px; }
+h3 { font-size: 17px; margin: 28px 0 8px; }
+p { max-width: 66ch; color: var(--text-2); margin: 0 0 14px; }
+.code { position: relative; }
+pre { margin: 0 0 14px; padding: 18px 110px 18px 20px; overflow-x: auto; background: var(--card); border: 1px solid var(--edge); border-radius: 16px; line-height: 1.7; }
+button { position: absolute; top: 10px; right: 10px; min-height: 36px; font: inherit; font-size: 14px; color: var(--text); background: var(--raised); border: 1px solid var(--edge-strong); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+button:hover { background: #11171c; }
+.key { display: block; overflow-wrap: anywhere; color: var(--text); }
+h2 { scroll-margin-top: 24px; }
+strong { color: var(--text); font-weight: 600; }
+dl { display: grid; grid-template-columns: 150px 1fr; gap: 12px 20px; margin: 16px 0; }
+dt { font-weight: 600; }
+dd { margin: 0; max-width: 62ch; color: var(--text-2); }
+ol { margin: 16px 0; padding-left: 24px; max-width: 66ch; color: var(--text-2); }
+ol li { padding-left: 8px; margin-bottom: 8px; }
+ol li::marker { color: var(--accent); font-weight: 600; }
+ul { list-style: none; margin: 20px 0 0; padding: 0; border: 1px solid var(--edge); border-radius: 16px; background: var(--card); }
+ul li { display: grid; grid-template-columns: 150px 1fr auto; gap: 2px 20px; align-items: baseline; padding: 14px 20px; }
+ul li + li { border-top: 1px solid var(--edge); }
+ul a { font-weight: 600; }
+ul span { color: var(--text-2); }
+ul code { text-align: right; white-space: nowrap; }
+footer { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 64px; padding-block: 24px 40px; border-top: 1px solid var(--edge); font-size: 14px; color: var(--text-2); }
+@media (max-width: 640px) {
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd { margin-bottom: 12px; }
+  ul li { grid-template-columns: 1fr auto; }
+  ul span { grid-column: 1 / -1; grid-row: 2; }
+  pre { padding: 58px 16px 16px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="" width="64" height="64">
+  <h1>Les applications hdg, par pacman</h1>
+  <p>Dépôt signé pour Arch Linux x86_64. Une fois ajouté, <code>pacman -Syu</code> met les applications à jour avec le reste du système.</p>
+  <p>Dépôt, paquet, signature : ces mots ne vous disent rien ? <a href="#comprendre">Commencez par l’explication</a>.</p>
+</header>
+<main>
+  <h2>Versions en ligne</h2>
+  <p>Publiées le <time datetime="@DATE_ISO@">@DATE@</time>.</p>
+  <ul>
+@APPLICATIONS@
+  </ul>
+
+  <h2>Installation</h2>
+  <p>Avec le bureau <a href="https://github.com/hdg-zero/hdg-hyprland">hdg-hyprland</a>, <code>setup.sh</code> s’en charge déjà.</p>
+
+  <h3>1. Importer la clé qui signe les paquets</h3>
+  <div class="code"><pre tabindex="0"><code>curl -fsSLo /tmp/hdg.asc https://hdg-zero.github.io/hdg-pacman/hdg.asc
+gpg --show-keys --with-fingerprint /tmp/hdg.asc
+sudo pacman-key --add /tmp/hdg.asc
+sudo pacman-key --lsign-key @EMPREINTE@</code></pre></div>
+  <p>La deuxième commande doit afficher cette empreinte, aussi écrite dans le <a href="https://github.com/hdg-zero/hdg-pacman#installation">README du dépôt</a> : <code class="key">@EMPREINTE@</code></p>
+
+  <h3>2. Ajouter le dépôt à la fin de <code>/etc/pacman.conf</code></h3>
+  <div class="code"><pre tabindex="0"><code>[hdg]
+SigLevel = Required DatabaseOptional
+Server = https://hdg-zero.github.io/hdg-pacman/$arch</code></pre></div>
+
+  <h3>3. Installer les applications voulues</h3>
+  <div class="code"><pre tabindex="0"><code>sudo pacman -Syu @PAQUETS@</code></pre></div>
+
+  <h2 id="comprendre">Comprendre</h2>
+  <p>Sous Linux, on installe rarement un programme en le téléchargeant depuis son site. On le demande à un outil du système, qui va le chercher, l’installe et le met à jour. Cette page décrit l’un des endroits où cet outil peut chercher.</p>
+
+  <h3>Les quatre mots à connaître</h3>
+  <dl>
+    <dt>Paquet</dt>
+    <dd>Un fichier qui contient un programme prêt à l’emploi, avec une fiche : son nom, sa version, et les autres paquets dont il a besoin, ses <em>dépendances</em>.</dd>
+    <dt>pacman</dt>
+    <dd>Le gestionnaire de paquets d’Arch Linux. Il installe, met à jour et retire les programmes, dépendances comprises. Il joue le rôle d’un magasin d’applications, en ligne de commande.</dd>
+    <dt>Dépôt</dt>
+    <dd>Un site qui range des paquets et en tient le catalogue. Arch Linux a les siens, déjà configurés. Celui-ci est un dépôt de plus, tenu par l’auteur des applications hdg et non par Arch Linux.</dd>
+    <dt>Signature</dt>
+    <dd>Une preuve ajoutée à chaque paquet, comme un sceau. Elle montre qu’il vient bien de ce dépôt et que personne ne l’a modifié en route.</dd>
+  </dl>
+
+  <h3>Ce qui se passe à une mise à jour</h3>
+  <ol>
+    <li>Une nouvelle version d’une application est publiée.</li>
+    <li>Ce dépôt cherche les nouveautés une fois par jour. Il récupère la nouvelle version, contrôle son origine, la signe et l’ajoute à son catalogue.</li>
+    <li>Vous lancez <code>sudo pacman -Syu</code>. pacman lit le catalogue et le compare à ce qui est installé chez vous.</li>
+    <li>Il télécharge ce qui a changé, vérifie les signatures, puis installe. Si une signature est mauvaise, il s’arrête et n’installe rien.</li>
+  </ol>
+
+  <h3>Pourquoi importer une clé ?</h3>
+  <p>Signer demande deux clés qui vont ensemble. La clé <strong>secrète</strong> crée les signatures : seul ce dépôt l’a. La clé <strong>publique</strong> les vérifie : c’est elle que vous importez, et tout le monde peut la lire.</p>
+  <p>L’<strong>empreinte</strong> identifie la clé, comme un numéro de série. La comparer évite d’accepter la clé de quelqu’un d’autre. Ensuite, <code>--add</code> donne la clé à pacman, et <code>--lsign-key</code> lui dit que vous lui faites confiance.</p>
+
+  <h3>Les commandes, mot à mot</h3>
+  <dl>
+    <dt><code>sudo</code></dt>
+    <dd>Lance la commande avec les droits d’administrateur, nécessaires pour modifier le système.</dd>
+    <dt><code>pacman -Syu</code></dt>
+    <dd><code>S</code> pour installer depuis les dépôts, <code>y</code> pour relire leurs catalogues, <code>u</code> pour mettre à jour tout ce qui est installé. Les noms écrits après sont installés en plus.</dd>
+    <dt><code>[hdg]</code></dt>
+    <dd>Le nom du dépôt dans <code>/etc/pacman.conf</code>, le fichier de réglages de pacman.</dd>
+    <dt><code>SigLevel</code></dt>
+    <dd><code>Required</code> : un paquet sans signature valable est refusé. <code>DatabaseOptional</code> : le catalogue, lui, peut ne pas être signé, comme ceux d’Arch Linux.</dd>
+    <dt><code>Server</code></dt>
+    <dd>L’adresse du dépôt. pacman remplace <code>$arch</code> par le type de processeur, ici <code>x86_64</code>.</dd>
+  </dl>
+
+  <h3>Avant d’ajouter un dépôt, celui-ci ou un autre</h3>
+  <p>Un paquet s’installe avec les droits d’administrateur. Ajouter un dépôt, c’est donc faire confiance à la personne qui le tient. La signature prouve d’où vient un paquet, pas qu’il est sans défaut. Le code de chaque application est public, et son site y mène.</p>
+  <p>Rien n’est définitif. <code>sudo pacman -Rs hdg-files</code> retire une application et les dépendances devenues inutiles. Pour retirer le dépôt, supprimez la section <code>[hdg]</code> de <code>/etc/pacman.conf</code>.</p>
+  <p>Pour aller plus loin : la page <a href="https://wiki.archlinux.org/title/Pacman">pacman du wiki d’Arch Linux</a>, en anglais.</p>
+</main>
+<footer>
+  <a href="https://github.com/hdg-zero/hdg-pacman">Dépôt GitHub</a>
+  <a href="https://github.com/hdg-zero/hdg-pacman#fonctionnement">Fonctionnement</a>
+  <a href="hdg.asc">Clé publique</a>
+</footer>
+<script>
+for (const block of document.querySelectorAll(".code")) {
+  const button = Object.assign(document.createElement("button"), { type: "button", textContent: "Copier" });
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(block.querySelector("code").textContent);
+      button.textContent = "Copié";
+    } catch {
+      getSelection().selectAllChildren(block.querySelector("code"));
+      button.textContent = "Ctrl + C";
+    }
+    setTimeout(() => { button.textContent = "Copier"; }, 2000);
+  });
+  block.append(button);
+}
+</script>
+</body>
+</html>
