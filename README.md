@@ -9,7 +9,7 @@ Dépôt pacman signé des applications hdg, pour Arch Linux x86_64. Une fois ajo
 | [hdg-bluetooth](https://github.com/hdg-zero/hdg-bluetooth) | Bluetooth |
 | [hdg-disk](https://github.com/hdg-zero/hdg-disk) | Stockage |
 | [hdg-audio](https://github.com/hdg-zero/hdg-audio) | Son |
-| [hdg-share](https://github.com/hdg-zero/hdg-share) | Réception depuis le téléphone |
+| [hdg-share](https://github.com/hdg-zero/hdg-share) | Échanges avec le téléphone, par LocalSend |
 | [agent-ws](https://github.com/hdg-zero/agent-ws) | Compte et conteneur pour les agents IA |
 
 ## Installation
@@ -43,7 +43,7 @@ La même commande remplace un paquet construit à la main, sans toucher à ses r
 
 ## Fonctionnement
 
-Le dépôt ne compile rien. Chaque jour, `publish.yml` :
+Le dépôt ne compile rien, et une nouvelle version d'une application n'y demande aucune modification. Chaque jour, et à chaque fusion dans `main`, `publish.yml` :
 
 1. télécharge le paquet de la dernière version de chaque application de `packages.txt` ;
 2. vérifie par son [attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) qu'il sort du flux de publication de cette application ;
@@ -59,7 +59,7 @@ La base de données n'est pas signée, comme celles d'Arch Linux : chaque paquet
 
 | Besoin | Action |
 |:---|:---|
-| Publier une nouvelle version sans attendre | `gh workflow run publish.yml --repo hdg-zero/hdg-pacman` |
+| Publier une version sans attendre le passage quotidien | `gh workflow run publish.yml --repo hdg-zero/hdg-pacman` |
 | Ajouter une application | Une ligne dans `packages.txt`, si ses versions contiennent un paquet attesté par `release.yml` |
 | Reprendre la publication quotidienne | `gh workflow enable publish.yml --repo hdg-zero/hdg-pacman` : GitHub la suspend après 60 jours sans commit |
 
