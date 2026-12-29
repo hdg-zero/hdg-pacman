@@ -2,6 +2,8 @@
 
 Dépôt pacman signé des applications hdg, pour Arch Linux x86_64. Une fois ajouté, `pacman -Syu` les met à jour avec le reste du système.
 
+**[Versions en ligne, installation et explications pour débuter](https://hdg-zero.github.io/hdg-pacman/)**
+
 | Paquet | Application |
 |:---|:---|
 | [hdg-files](https://github.com/hdg-zero/hdg-files) | Gestionnaire de fichiers |
@@ -47,7 +49,7 @@ Le dépôt ne compile rien, et une nouvelle version d'une application n'y demand
 
 1. télécharge le paquet de la dernière version de chaque application de `packages.txt` ;
 2. vérifie par son [attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) qu'il sort du flux de publication de cette application ;
-3. le signe et crée la base de données ;
+3. le signe, crée la base de données et la page d'accueil, qui affiche les versions publiées ;
 4. essaie le résultat comme un poste : signatures exigées, dépendances présentes dans les dépôts officiels ;
 5. le publie sur GitHub Pages. Si une étape échoue, la version en ligne reste en place.
 
@@ -65,4 +67,4 @@ La base de données n'est pas signée, comme celles d'Arch Linux : chaque paquet
 
 La clé secrète est dans le secret `GPG_PRIVATE_KEY` du dépôt, avec une copie hors ligne. Si elle est perdue ou divulguée, `scripts/new-key.sh` en crée une autre, que chaque poste devra importer.
 
-Pour essayer en local, sur Arch Linux : `scripts/download.sh`, `scripts/build.sh`, puis `scripts/check.sh` en root.
+Pour essayer en local, sur Arch Linux : `scripts/download.sh`, `scripts/build.sh`, puis `scripts/check.sh` en root. La page seule s'écrit avec `scripts/page.sh`, sans clé secrète ; son modèle est `page/index.html`.

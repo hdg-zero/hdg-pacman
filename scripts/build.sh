@@ -46,3 +46,4 @@ for database in db files; do
 done
 
 cp hdg.asc "$output/"
+scripts/page.sh "$output"
