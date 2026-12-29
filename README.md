@@ -9,6 +9,7 @@ Dépôt pacman signé des applications hdg, pour Arch Linux x86_64. Une fois ajo
 | [hdg-bluetooth](https://github.com/hdg-zero/hdg-bluetooth) | Bluetooth |
 | [hdg-disk](https://github.com/hdg-zero/hdg-disk) | Stockage |
 | [hdg-audio](https://github.com/hdg-zero/hdg-audio) | Son |
+| [hdg-share](https://github.com/hdg-zero/hdg-share) | Réception depuis le téléphone |
 | [agent-ws](https://github.com/hdg-zero/agent-ws) | Compte et conteneur pour les agents IA |
 
 ## Installation
@@ -35,7 +36,7 @@ Server = https://hdg-zero.github.io/hdg-pacman/$arch
 **3. Installer** les applications voulues :
 
 ```bash
-sudo pacman -Syu hdg-files hdg-nm hdg-bluetooth hdg-disk hdg-audio
+sudo pacman -Syu hdg-files hdg-nm hdg-bluetooth hdg-disk hdg-audio hdg-share
 ```
 
 La même commande remplace un paquet construit à la main, sans toucher à ses réglages.

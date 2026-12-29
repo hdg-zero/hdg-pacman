@@ -6,3 +6,4 @@ hdg-bluetooth
 hdg-disk
 hdg-files
 hdg-nm
+hdg-share
